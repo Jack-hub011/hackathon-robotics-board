@@ -8,29 +8,19 @@
 </head>
 
 <h1>Robotics task board</h1>
-
-
 <body>
-<table border="1">
-  <thead>
-    <tr>
-      <th>To Do</th>
-      <th>In Progress</th>
-      <th>completed</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-    <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-    </tr>
-  </tbody>
-</table>
+    <form id="task-form">
+    <input type="text" id="task-title" placeholder="Task title" />
+
+    <select id="task-subteam">
+      <option>Design</option>
+      <option>Build</option>
+      <option>Coding</option>
+      <option>Portfolio</option>
+      <option>Strategy</option>
+    </select>
+
+    <input type="text" id="task-assignee" placeholder="Assignee" />
+    <button type="submit">Add Task</button>
 </body>
 </html>
