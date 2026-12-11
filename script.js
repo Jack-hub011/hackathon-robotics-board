@@ -36,6 +36,13 @@ function update(){
       let temp=document.getElementById("todolist")
       let temp2=document.createElement("div")
       let temp3=document.createElement("button")
+      let temp4=document.createElement("button")
+      temp4.textContent="Delete"
+      temp4.addEventListener("click", function(){
+        document.getElementById("task-"+INITIAL_TASKS[i].id).remove();
+        INITIAL_TASKS.splice(i, 1);
+        update();
+      })
       temp3.textContent="Start"
       temp3.addEventListener("click", function(){
         INITIAL_TASKS[i].status = "In-Progress";
@@ -45,19 +52,28 @@ function update(){
       temp2.id = "task-" + INITIAL_TASKS[i].id;
       temp2.textContent = INITIAL_TASKS[i].title + " - " + INITIAL_TASKS[i].subteam + " - " + INITIAL_TASKS[i].assignee;
       temp2.append(temp3);
+      temp2.append(temp4);
     }else if(INITIAL_TASKS[i].status == "In-Progress"){
       let temp=document.getElementById("in-progresslist")
       let temp2=document.createElement("div")
       let temp3=document.createElement("button")
+      let temp4=document.createElement("button")
       temp3.textContent="Mark as Completed"
       temp3.addEventListener("click", function(){
         INITIAL_TASKS[i].status = "Completed";
+        update();
+      })
+      temp4.textContent="Delete"
+      temp4.addEventListener("click", function(){
+        document.getElementById("task-"+INITIAL_TASKS[i].id).remove();
+        INITIAL_TASKS.splice(i, 1);
         update();
       })
       temp.append(temp2);
       temp2.id = "task-" + INITIAL_TASKS[i].id;
       temp2.textContent = INITIAL_TASKS[i].title + " - " + INITIAL_TASKS[i].subteam + " - " + INITIAL_TASKS[i].assignee;
       temp2.append(temp3);
+      temp2.append(temp4);
     }else if(INITIAL_TASKS[i].status == "Completed"){
       let temp=document.getElementById("completedlist")
       let temp2=document.createElement("div")
